@@ -10,7 +10,7 @@ Concretely, this library includes the following KEM schemes using AES128 for the
 * FrodoKEM-976-AES : matching the post-quantum security of AES192.
 * FrodoKEM-1344-AES: matching the post-quantum security of AES256.
 
-The verification package can be found in the [Lean](\lean) folder. The [verification overview](VERIFIED.md) describes the functional-correctness
+The verification package can be found in the [Lean](lean) folder. The [verification overview](VERIFIED.md) describes the functional-correctness
 and panic-freedom proofs, their exact scope and trust assumptions, and how to reproduce the Lean build and Rust-to-Lean extraction.     
 
 ## Instructions for the implementation
@@ -57,7 +57,7 @@ cargo bench --bench cycles -- --nruns 10000 --nocapture
 
 ## License
 
-This software is licensed under the MIT License; see the [license](LICENSE.md) file for details.
+This software is licensed under the MIT License; see the [license](LICENSE) file for details.
 
 # References
 
