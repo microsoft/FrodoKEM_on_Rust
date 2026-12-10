@@ -82,6 +82,9 @@ extract-log:
 	@printf '             as the AES-128 spec key. AES, SHAKE, randomness, and the derived\n' >> "$(EXTRACTION_LOG)"
 	@printf '             Debug implementation are selected by explicit Charon options.\n' >> "$(EXTRACTION_LOG)"
 	@printf '             Rust zeroize calls are extracted unchanged as opaque operations.\n' >> "$(EXTRACTION_LOG)"
+	@printf '             FunsExternal.lean matches its generated template exactly.\n' >> "$(EXTRACTION_LOG)"
+	@printf '             Axioms/Zeroize.lean supplies the audited zeroization\n' >> "$(EXTRACTION_LOG)"
+	@printf '             contracts; Axioms/Aes.lean supplies the audited AES contracts.\n' >> "$(EXTRACTION_LOG)"
 
 extract: check-tools setup-lean
 	$(CHARON_HOME)/bin/charon cargo --preset=aeneas \

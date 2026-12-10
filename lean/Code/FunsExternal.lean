@@ -42,11 +42,11 @@ axiom alloc.vec.Vec.Insts.ZeroizeZeroize.zeroize
   alloc.vec.Vec Z → Result (alloc.vec.Vec Z)
 
 /-- [frodokem::frodokem::cipher]:
-    Source: 'src/frodokem.rs', lines 22:0-24:1 -/
+    Source: 'src/frodokem.rs', lines 27:0-29:1 -/
 axiom frodokem.cipher : Slice Std.U8 → Result aes.autodetect.Aes128
 
 /-- [frodokem::frodokem::cipher_encrypt_block]:
-    Source: 'src/frodokem.rs', lines 28:0-30:1 -/
+    Source: 'src/frodokem.rs', lines 33:0-35:1 -/
 axiom frodokem.cipher_encrypt_block
   :
   aes.autodetect.Aes128 → Array Std.U8 16#usize → Result (Array Std.U8
@@ -63,6 +63,6 @@ axiom shake.shake128 : Slice Std.U8 → Slice Std.U8 → Result (Slice Std.U8)
 axiom shake.shake256 : Slice Std.U8 → Slice Std.U8 → Result (Slice Std.U8)
 
 /-- [frodokem::random::random_bytes]:
-    Source: 'src/random/mod.rs', lines 10:0-18:1
+    Source: 'src/random/mod.rs', lines 17:0-25:1
     Visibility: public -/
 axiom random.random_bytes : Std.Usize → Result (alloc.vec.Vec Std.U8)

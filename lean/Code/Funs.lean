@@ -47,15 +47,15 @@ def U16.Insts.ZeroizeDefaultIsZeroes : zeroize.DefaultIsZeroes Std.U16 := {
 }
 
 /-- [frodokem::frodokem::NBAR]
-    Source: 'src/frodokem.rs', lines 63:0-63:22 -/
+    Source: 'src/frodokem.rs', lines 68:0-68:22 -/
 @[global_simps, irreducible] def frodokem.NBAR : Std.Usize := 8#usize
 
 /-- [frodokem::frodokem::BYTES_SEED_A]
-    Source: 'src/frodokem.rs', lines 64:0-64:31 -/
+    Source: 'src/frodokem.rs', lines 69:0-69:31 -/
 @[global_simps, irreducible] def frodokem.BYTES_SEED_A : Std.Usize := 16#usize
 
 /-- [frodokem::frodokem::Params::PACKED_LEN]
-    Source: 'src/frodokem.rs', lines 77:4-77:64
+    Source: 'src/frodokem.rs', lines 82:4-82:64
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.PACKED_LEN.default {Self : Type} (ParamsInst :
@@ -67,7 +67,7 @@ def frodokem.Params.PACKED_LEN.default {Self : Type} (ParamsInst :
   i3 / 8#usize
 
 /-- [frodokem::frodokem::Params::PK_LEN]
-    Source: 'src/frodokem.rs', lines 78:4-78:62
+    Source: 'src/frodokem.rs', lines 83:4-83:62
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.PK_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -76,7 +76,7 @@ def frodokem.Params.PK_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   frodokem.BYTES_SEED_A + i
 
 /-- [frodokem::frodokem::Params::SK_LEN]
-    Source: 'src/frodokem.rs', lines 79:4-79:106
+    Source: 'src/frodokem.rs', lines 84:4-84:106
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.SK_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -91,7 +91,7 @@ def frodokem.Params.SK_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   i6 + i
 
 /-- [frodokem::frodokem::Params::CT1_LEN]
-    Source: 'src/frodokem.rs', lines 80:4-80:47
+    Source: 'src/frodokem.rs', lines 85:4-85:47
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.CT1_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -99,7 +99,7 @@ def frodokem.Params.CT1_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   ParamsInst.PACKED_LEN
 
 /-- [frodokem::frodokem::Params::CT2_LEN]
-    Source: 'src/frodokem.rs', lines 81:4-81:61
+    Source: 'src/frodokem.rs', lines 86:4-86:61
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.CT2_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -110,7 +110,7 @@ def frodokem.Params.CT2_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   i2 / 8#usize
 
 /-- [frodokem::frodokem::Params::CT_LEN]
-    Source: 'src/frodokem.rs', lines 82:4-82:79
+    Source: 'src/frodokem.rs', lines 87:4-87:79
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.CT_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -122,7 +122,7 @@ def frodokem.Params.CT_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   i2 + i3
 
 /-- [frodokem::frodokem::Params::SS_LEN]
-    Source: 'src/frodokem.rs', lines 83:4-83:49
+    Source: 'src/frodokem.rs', lines 88:4-88:49
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.SS_LEN.default {Self : Type} (ParamsInst : frodokem.Params
@@ -130,7 +130,7 @@ def frodokem.Params.SS_LEN.default {Self : Type} (ParamsInst : frodokem.Params
   ParamsInst.BYTES_LENSEC
 
 /-- [frodokem::frodokem::Params::QMASK]
-    Source: 'src/frodokem.rs', lines 84:4-84:58
+    Source: 'src/frodokem.rs', lines 89:4-89:58
     Visibility: public -/
 @[global_simps, irreducible, trait_default]
 def frodokem.Params.QMASK.default {Self : Type} (ParamsInst : frodokem.Params
@@ -141,14 +141,14 @@ def frodokem.Params.QMASK.default {Self : Type} (ParamsInst : frodokem.Params
   ok (UScalar.cast .U16 i2)
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::shake]:
-    Source: 'src/frodokem.rs', lines 105:4-105:67
+    Source: 'src/frodokem.rs', lines 110:4-110:67
     Visibility: public -/
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.shake
   (out : Slice Std.U8) (input : Slice Std.U8) : Result (Slice Std.U8) := do
   shake.shake128 out input
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::CDF_TABLE]
-    Source: 'src/frodokem.rs', lines 103:4-104:82
+    Source: 'src/frodokem.rs', lines 108:4-109:82
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.CDF_TABLE : Slice Std.U16 :=
@@ -160,40 +160,40 @@ def frodokem.Frodo640.Insts.FrodokemFrodokemParams.CDF_TABLE : Slice Std.U16 :=
       ])
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::BYTES_SEED_SE]
-    Source: 'src/frodokem.rs', lines 102:4-102:36
+    Source: 'src/frodokem.rs', lines 107:4-107:36
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.BYTES_SEED_SE : Std.Usize :=
   32#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::BYTES_SALT]
-    Source: 'src/frodokem.rs', lines 101:4-101:33
+    Source: 'src/frodokem.rs', lines 106:4-106:33
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.BYTES_SALT : Std.Usize :=
   32#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::BYTES_LENSEC]
-    Source: 'src/frodokem.rs', lines 100:4-100:35
+    Source: 'src/frodokem.rs', lines 105:4-105:35
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.BYTES_LENSEC : Std.Usize :=
   16#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::LOGQ]
-    Source: 'src/frodokem.rs', lines 99:4-99:27
+    Source: 'src/frodokem.rs', lines 104:4-104:27
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.LOGQ : Std.Usize := 15#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}::N]
-    Source: 'src/frodokem.rs', lines 98:4-98:25
+    Source: 'src/frodokem.rs', lines 103:4-103:25
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo640.Insts.FrodokemFrodokemParams.N : Std.Usize := 640#usize
 
 /-- Trait implementation: [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo640}]
-    Source: 'src/frodokem.rs', lines 97:0-106:1 -/
+    Source: 'src/frodokem.rs', lines 102:0-111:1 -/
 @[reducible]
 impl_def frodokem.Frodo640.Insts.FrodokemFrodokemParams : frodokem.Params
   frodokem.Frodo640 := {
@@ -225,14 +225,14 @@ impl_def frodokem.Frodo640.Insts.FrodokemFrodokemParams : frodokem.Params
 }
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::shake]:
-    Source: 'src/frodokem.rs', lines 117:4-117:67
+    Source: 'src/frodokem.rs', lines 122:4-122:67
     Visibility: public -/
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.shake
   (out : Slice Std.U8) (input : Slice Std.U8) : Result (Slice Std.U8) := do
   shake.shake256 out input
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::CDF_TABLE]
-    Source: 'src/frodokem.rs', lines 115:4-116:82
+    Source: 'src/frodokem.rs', lines 120:4-121:82
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.CDF_TABLE : Slice Std.U16 :=
@@ -243,40 +243,40 @@ def frodokem.Frodo976.Insts.FrodokemFrodokemParams.CDF_TABLE : Slice Std.U16 :=
       ])
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::BYTES_SEED_SE]
-    Source: 'src/frodokem.rs', lines 114:4-114:36
+    Source: 'src/frodokem.rs', lines 119:4-119:36
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.BYTES_SEED_SE : Std.Usize :=
   48#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::BYTES_SALT]
-    Source: 'src/frodokem.rs', lines 113:4-113:33
+    Source: 'src/frodokem.rs', lines 118:4-118:33
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.BYTES_SALT : Std.Usize :=
   48#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::BYTES_LENSEC]
-    Source: 'src/frodokem.rs', lines 112:4-112:35
+    Source: 'src/frodokem.rs', lines 117:4-117:35
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.BYTES_LENSEC : Std.Usize :=
   24#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::LOGQ]
-    Source: 'src/frodokem.rs', lines 111:4-111:27
+    Source: 'src/frodokem.rs', lines 116:4-116:27
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.LOGQ : Std.Usize := 16#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}::N]
-    Source: 'src/frodokem.rs', lines 110:4-110:25
+    Source: 'src/frodokem.rs', lines 115:4-115:25
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo976.Insts.FrodokemFrodokemParams.N : Std.Usize := 976#usize
 
 /-- Trait implementation: [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo976}]
-    Source: 'src/frodokem.rs', lines 109:0-118:1 -/
+    Source: 'src/frodokem.rs', lines 114:0-123:1 -/
 @[reducible]
 impl_def frodokem.Frodo976.Insts.FrodokemFrodokemParams : frodokem.Params
   frodokem.Frodo976 := {
@@ -308,14 +308,14 @@ impl_def frodokem.Frodo976.Insts.FrodokemFrodokemParams : frodokem.Params
 }
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::shake]:
-    Source: 'src/frodokem.rs', lines 128:4-128:67
+    Source: 'src/frodokem.rs', lines 133:4-133:67
     Visibility: public -/
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.shake
   (out : Slice Std.U8) (input : Slice Std.U8) : Result (Slice Std.U8) := do
   shake.shake256 out input
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::CDF_TABLE]
-    Source: 'src/frodokem.rs', lines 127:4-127:88
+    Source: 'src/frodokem.rs', lines 132:4-132:88
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.CDF_TABLE
@@ -327,7 +327,7 @@ def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.CDF_TABLE
       ])
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::BYTES_SEED_SE]
-    Source: 'src/frodokem.rs', lines 126:4-126:36
+    Source: 'src/frodokem.rs', lines 131:4-131:36
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.BYTES_SEED_SE
@@ -335,34 +335,34 @@ def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.BYTES_SEED_SE
   64#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::BYTES_SALT]
-    Source: 'src/frodokem.rs', lines 125:4-125:33
+    Source: 'src/frodokem.rs', lines 130:4-130:33
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.BYTES_SALT : Std.Usize :=
   64#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::BYTES_LENSEC]
-    Source: 'src/frodokem.rs', lines 124:4-124:35
+    Source: 'src/frodokem.rs', lines 129:4-129:35
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.BYTES_LENSEC : Std.Usize :=
   32#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::LOGQ]
-    Source: 'src/frodokem.rs', lines 123:4-123:27
+    Source: 'src/frodokem.rs', lines 128:4-128:27
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.LOGQ : Std.Usize :=
   16#usize
 
 /-- [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}::N]
-    Source: 'src/frodokem.rs', lines 122:4-122:26
+    Source: 'src/frodokem.rs', lines 127:4-127:26
     Visibility: public -/
 @[global_simps, irreducible]
 def frodokem.Frodo1344.Insts.FrodokemFrodokemParams.N : Std.Usize := 1344#usize
 
 /-- Trait implementation: [frodokem::frodokem::{impl frodokem::frodokem::Params for frodokem::frodokem::Frodo1344}]
-    Source: 'src/frodokem.rs', lines 121:0-129:1 -/
+    Source: 'src/frodokem.rs', lines 126:0-134:1 -/
 @[reducible]
 impl_def frodokem.Frodo1344.Insts.FrodokemFrodokemParams : frodokem.Params
   frodokem.Frodo1344 := {
@@ -394,7 +394,7 @@ impl_def frodokem.Frodo1344.Insts.FrodokemFrodokemParams : frodokem.Params
 }
 
 /-- [frodokem::frodokem::bytes_to_u16_le_into]: loop 0:
-    Source: 'src/frodokem.rs', lines 135:4-137:5
+    Source: 'src/frodokem.rs', lines 140:4-142:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.bytes_to_u16_le_into_loop
@@ -418,7 +418,7 @@ def frodokem.bytes_to_u16_le_into_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::bytes_to_u16_le_into]:
-    Source: 'src/frodokem.rs', lines 133:0-138:1
+    Source: 'src/frodokem.rs', lines 138:0-143:1
     Visibility: public -/
 def frodokem.bytes_to_u16_le_into
   (dst : Slice Std.U16) (src : Slice Std.U8) : Result (Slice Std.U16) := do
@@ -431,7 +431,7 @@ def frodokem.bytes_to_u16_le_into
     src
 
 /-- [frodokem::frodokem::u16_to_bytes_le_into]: loop 0:
-    Source: 'src/frodokem.rs', lines 144:4-148:5
+    Source: 'src/frodokem.rs', lines 149:4-153:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.u16_to_bytes_le_into_loop
@@ -456,7 +456,7 @@ def frodokem.u16_to_bytes_le_into_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::u16_to_bytes_le_into]:
-    Source: 'src/frodokem.rs', lines 142:0-149:1
+    Source: 'src/frodokem.rs', lines 147:0-154:1
     Visibility: public -/
 def frodokem.u16_to_bytes_le_into
   (dst : Slice Std.U8) (src : Slice Std.U16) : Result (Slice Std.U8) := do
@@ -469,7 +469,7 @@ def frodokem.u16_to_bytes_le_into
     src
 
 /-- [frodokem::frodokem::sample_z]: loop 0:
-    Source: 'src/frodokem.rs', lines 163:4-165:5 -/
+    Source: 'src/frodokem.rs', lines 168:4-170:5 -/
 @[rust_loop]
 def frodokem.sample_z_loop
   (iter : core.slice.iter.Iter Std.U16) (prnd : Std.U16) (sample : Std.U16) :
@@ -486,7 +486,7 @@ def frodokem.sample_z_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::sample_z]:
-    Source: 'src/frodokem.rs', lines 155:0-171:1 -/
+    Source: 'src/frodokem.rs', lines 160:0-176:1 -/
 def frodokem.sample_z
   {P : Type} (ParamsInst : frodokem.Params P) (word : Std.U16) :
   Result Std.U16
@@ -507,7 +507,7 @@ def frodokem.sample_z
   ok (core.num.U16.wrapping_add i3 sign)
 
 /-- [frodokem::frodokem::frodo_sample_n]: loop 0:
-    Source: 'src/frodokem.rs', lines 174:4-176:5
+    Source: 'src/frodokem.rs', lines 179:4-181:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_sample_n_loop
@@ -527,7 +527,7 @@ def frodokem.frodo_sample_n_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_sample_n]:
-    Source: 'src/frodokem.rs', lines 173:0-177:1
+    Source: 'src/frodokem.rs', lines 178:0-182:1
     Visibility: public -/
 def frodokem.frodo_sample_n
   {P : Type} (ParamsInst : frodokem.Params P) (buf : Slice Std.U16) :
@@ -538,17 +538,17 @@ def frodokem.frodo_sample_n
     buf
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e::ROWS]
-    Source: 'src/frodokem.rs', lines 189:4-189:26 -/
+    Source: 'src/frodokem.rs', lines 194:4-194:26 -/
 @[global_simps, irreducible]
 def frodokem.frodo_mul_add_as_plus_e.ROWS : Std.Usize := 4#usize
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e::STRIPE]
-    Source: 'src/frodokem.rs', lines 188:4-188:28 -/
+    Source: 'src/frodokem.rs', lines 193:4-193:28 -/
 @[global_simps, irreducible]
 def frodokem.frodo_mul_add_as_plus_e.STRIPE : Std.Usize := 8#usize
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 3:
-    Source: 'src/frodokem.rs', lines 216:16-219:17
+    Source: 'src/frodokem.rs', lines 221:16-224:17
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0_loop0_loop0_loop0
@@ -580,7 +580,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 2:
-    Source: 'src/frodokem.rs', lines 203:12-220:13
+    Source: 'src/frodokem.rs', lines 208:12-225:13
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0_loop0_loop0
@@ -620,7 +620,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 1:
-    Source: 'src/frodokem.rs', lines 202:8-221:9
+    Source: 'src/frodokem.rs', lines 207:8-226:9
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0_loop0
@@ -646,7 +646,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 5:
-    Source: 'src/frodokem.rs', lines 234:12-240:13
+    Source: 'src/frodokem.rs', lines 239:12-245:13
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0_loop1_loop0
@@ -679,7 +679,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0_loop1_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 4:
-    Source: 'src/frodokem.rs', lines 228:8-245:9
+    Source: 'src/frodokem.rs', lines 233:8-250:9
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0_loop1
@@ -739,7 +739,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0_loop1
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]: loop 0:
-    Source: 'src/frodokem.rs', lines 199:4-246:5
+    Source: 'src/frodokem.rs', lines 204:4-251:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_as_plus_e_loop0
@@ -786,7 +786,7 @@ def frodokem.frodo_mul_add_as_plus_e_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_as_plus_e]:
-    Source: 'src/frodokem.rs', lines 183:0-249:1
+    Source: 'src/frodokem.rs', lines 188:0-254:1
     Visibility: public -/
 def frodokem.frodo_mul_add_as_plus_e
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
@@ -816,12 +816,12 @@ def frodokem.frodo_mul_add_as_plus_e
   frodokem.frodo_mul_add_as_plus_e_loop0 i iter out s cipher a_row
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e::STRIPE]
-    Source: 'src/frodokem.rs', lines 262:4-262:28 -/
+    Source: 'src/frodokem.rs', lines 267:4-267:28 -/
 @[global_simps, irreducible]
 def frodokem.frodo_mul_add_sa_plus_e.STRIPE : Std.Usize := 8#usize
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 3:
-    Source: 'src/frodokem.rs', lines 283:16-285:17
+    Source: 'src/frodokem.rs', lines 288:16-290:17
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0_loop0_loop0
@@ -849,7 +849,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 2:
-    Source: 'src/frodokem.rs', lines 270:12-286:13
+    Source: 'src/frodokem.rs', lines 275:12-291:13
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0_loop0
@@ -890,7 +890,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 1:
-    Source: 'src/frodokem.rs', lines 269:8-287:9
+    Source: 'src/frodokem.rs', lines 274:8-292:9
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0
@@ -915,7 +915,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 6:
-    Source: 'src/frodokem.rs', lines 294:16-296:17
+    Source: 'src/frodokem.rs', lines 299:16-301:17
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1_loop0_loop0
@@ -941,7 +941,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 5:
-    Source: 'src/frodokem.rs', lines 292:12-298:13
+    Source: 'src/frodokem.rs', lines 297:12-303:13
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1_loop0
@@ -966,7 +966,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 4:
-    Source: 'src/frodokem.rs', lines 289:8-299:9
+    Source: 'src/frodokem.rs', lines 294:8-304:9
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1
@@ -994,7 +994,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0_loop1
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]: loop 0:
-    Source: 'src/frodokem.rs', lines 267:4-300:5
+    Source: 'src/frodokem.rs', lines 272:4-305:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sa_plus_e_loop0
@@ -1025,7 +1025,7 @@ def frodokem.frodo_mul_add_sa_plus_e_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sa_plus_e]:
-    Source: 'src/frodokem.rs', lines 255:0-301:1
+    Source: 'src/frodokem.rs', lines 260:0-306:1
     Visibility: public -/
 def frodokem.frodo_mul_add_sa_plus_e
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
@@ -1052,7 +1052,7 @@ def frodokem.frodo_mul_add_sa_plus_e
   frodokem.frodo_mul_add_sa_plus_e_loop0 i iter out s cipher a
 
 /-- [frodokem::frodokem::frodo_mul_add_sb_plus_e]: loop 2:
-    Source: 'src/frodokem.rs', lines 314:12-318:13 -/
+    Source: 'src/frodokem.rs', lines 319:12-323:13 -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sb_plus_e_loop0_loop0_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1079,7 +1079,7 @@ def frodokem.frodo_mul_add_sb_plus_e_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sb_plus_e]: loop 1:
-    Source: 'src/frodokem.rs', lines 311:8-319:9 -/
+    Source: 'src/frodokem.rs', lines 316:8-324:9 -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sb_plus_e_loop0_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1100,7 +1100,7 @@ def frodokem.frodo_mul_add_sb_plus_e_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sb_plus_e]: loop 0:
-    Source: 'src/frodokem.rs', lines 310:4-320:5 -/
+    Source: 'src/frodokem.rs', lines 315:4-325:5 -/
 @[rust_loop]
 def frodokem.frodo_mul_add_sb_plus_e_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1119,7 +1119,7 @@ def frodokem.frodo_mul_add_sb_plus_e_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_add_sb_plus_e]:
-    Source: 'src/frodokem.rs', lines 305:0-323:1 -/
+    Source: 'src/frodokem.rs', lines 310:0-328:1 -/
 def frodokem.frodo_mul_add_sb_plus_e
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (s : Slice Std.U16) (b : Slice Std.U16) :
@@ -1142,7 +1142,7 @@ def frodokem.frodo_mul_add_sb_plus_e
     { start := 0#usize, «end» := frodokem.NBAR } out s b
 
 /-- [frodokem::frodokem::frodo_mul_bs]: loop 2:
-    Source: 'src/frodokem.rs', lines 335:12-339:13 -/
+    Source: 'src/frodokem.rs', lines 340:12-344:13 -/
 @[rust_loop]
 def frodokem.frodo_mul_bs_loop0_loop0_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (b : Slice Std.U16)
@@ -1169,7 +1169,7 @@ def frodokem.frodo_mul_bs_loop0_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_bs]: loop 1:
-    Source: 'src/frodokem.rs', lines 333:8-341:9 -/
+    Source: 'src/frodokem.rs', lines 338:8-346:9 -/
 @[rust_loop]
 def frodokem.frodo_mul_bs_loop0_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1192,7 +1192,7 @@ def frodokem.frodo_mul_bs_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_bs]: loop 0:
-    Source: 'src/frodokem.rs', lines 332:4-342:5 -/
+    Source: 'src/frodokem.rs', lines 337:4-347:5 -/
 @[rust_loop]
 def frodokem.frodo_mul_bs_loop0
   (i : Std.Usize) (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1211,7 +1211,7 @@ def frodokem.frodo_mul_bs_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_mul_bs]:
-    Source: 'src/frodokem.rs', lines 327:0-344:1 -/
+    Source: 'src/frodokem.rs', lines 332:0-349:1 -/
 def frodokem.frodo_mul_bs
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (b : Slice Std.U16) (s : Slice Std.U16) :
@@ -1234,7 +1234,7 @@ def frodokem.frodo_mul_bs
     out b s
 
 /-- [frodokem::frodokem::frodo_add]: loop 0:
-    Source: 'src/frodokem.rs', lines 350:4-352:5 -/
+    Source: 'src/frodokem.rs', lines 355:4-357:5 -/
 @[rust_loop]
 def frodokem.frodo_add_loop
   (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1254,7 +1254,7 @@ def frodokem.frodo_add_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_add]:
-    Source: 'src/frodokem.rs', lines 347:0-355:1 -/
+    Source: 'src/frodokem.rs', lines 352:0-360:1 -/
 def frodokem.frodo_add
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (a : Slice Std.U16) :
@@ -1267,7 +1267,7 @@ def frodokem.frodo_add
   frodokem.frodo_add_loop { start := 0#usize, «end» := i } out a
 
 /-- [frodokem::frodokem::frodo_sub]: loop 0:
-    Source: 'src/frodokem.rs', lines 361:4-363:5 -/
+    Source: 'src/frodokem.rs', lines 366:4-368:5 -/
 @[rust_loop]
 def frodokem.frodo_sub_loop
   (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1287,7 +1287,7 @@ def frodokem.frodo_sub_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_sub]:
-    Source: 'src/frodokem.rs', lines 358:0-365:1 -/
+    Source: 'src/frodokem.rs', lines 363:0-370:1 -/
 def frodokem.frodo_sub
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (a : Slice Std.U16) :
@@ -1300,7 +1300,7 @@ def frodokem.frodo_sub
   frodokem.frodo_sub_loop { start := 0#usize, «end» := i } out a
 
 /-- [frodokem::frodokem::reverse_low_bits]: loop 0:
-    Source: 'src/frodokem.rs', lines 369:4-372:5 -/
+    Source: 'src/frodokem.rs', lines 374:4-377:5 -/
 @[rust_loop]
 def frodokem.reverse_low_bits_loop
   (iter : core.ops.range.Range Std.U8) (x : Std.U16) (y : Std.U16) :
@@ -1319,13 +1319,13 @@ def frodokem.reverse_low_bits_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::reverse_low_bits]:
-    Source: 'src/frodokem.rs', lines 367:0-374:1 -/
+    Source: 'src/frodokem.rs', lines 372:0-379:1 -/
 @[reducible]
 def frodokem.reverse_low_bits (x : Std.U16) (d : Std.U8) : Result Std.U16 := do
   frodokem.reverse_low_bits_loop { start := 0#u8, «end» := d } x 0#u16
 
 /-- [frodokem::frodokem::reverse_byte_bits]: loop 0:
-    Source: 'src/frodokem.rs', lines 379:4-382:5 -/
+    Source: 'src/frodokem.rs', lines 384:4-387:5 -/
 @[rust_loop]
 def frodokem.reverse_byte_bits_loop
   (iter : core.ops.range.Range Std.I32) (x : Std.U8) (y : Std.U8) :
@@ -1344,13 +1344,13 @@ def frodokem.reverse_byte_bits_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::reverse_byte_bits]:
-    Source: 'src/frodokem.rs', lines 377:0-384:1 -/
+    Source: 'src/frodokem.rs', lines 382:0-389:1 -/
 @[reducible]
 def frodokem.reverse_byte_bits (x : Std.U8) : Result Std.U8 := do
   frodokem.reverse_byte_bits_loop { start := 0#i32, «end» := 8#i32 } x 0#u8
 
 /-- [frodokem::frodokem::frodo_pack]: loop 1:
-    Source: 'src/frodokem.rs', lines 398:8-403:9 -/
+    Source: 'src/frodokem.rs', lines 403:8-408:9 -/
 @[rust_loop]
 def frodokem.frodo_pack_loop0_loop0
   (input : Slice Std.U16) (d : Std.U8) (buffer : Std.U32) (bits : Std.U8)
@@ -1371,7 +1371,7 @@ def frodokem.frodo_pack_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_pack]: loop 0:
-    Source: 'src/frodokem.rs', lines 397:4-407:5 -/
+    Source: 'src/frodokem.rs', lines 402:4-412:5 -/
 @[rust_loop]
 def frodokem.frodo_pack_loop0
   (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U8)
@@ -1396,7 +1396,7 @@ def frodokem.frodo_pack_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_pack]:
-    Source: 'src/frodokem.rs', lines 388:0-410:1 -/
+    Source: 'src/frodokem.rs', lines 393:0-415:1 -/
 def frodokem.frodo_pack
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U8)
   (input : Slice Std.U16) :
@@ -1429,7 +1429,7 @@ def frodokem.frodo_pack
   ok out1
 
 /-- [frodokem::frodokem::frodo_unpack]: loop 1:
-    Source: 'src/frodokem.rs', lines 421:8-426:9 -/
+    Source: 'src/frodokem.rs', lines 426:8-431:9 -/
 @[rust_loop]
 def frodokem.frodo_unpack_loop0_loop0
   (input : Slice Std.U8) (d : Std.U8) (buffer : Std.U32) (bits : Std.U8)
@@ -1450,7 +1450,7 @@ def frodokem.frodo_unpack_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_unpack]: loop 0:
-    Source: 'src/frodokem.rs', lines 420:4-431:5 -/
+    Source: 'src/frodokem.rs', lines 425:4-436:5 -/
 @[rust_loop]
 def frodokem.frodo_unpack_loop0
   (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16)
@@ -1477,7 +1477,7 @@ def frodokem.frodo_unpack_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_unpack]:
-    Source: 'src/frodokem.rs', lines 414:0-434:1 -/
+    Source: 'src/frodokem.rs', lines 419:0-439:1 -/
 def frodokem.frodo_unpack
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (input : Slice Std.U8) :
@@ -1495,7 +1495,7 @@ def frodokem.frodo_unpack
   ok out1
 
 /-- [frodokem::frodokem::frodo_encode]: loop 1:
-    Source: 'src/frodokem.rs', lines 454:8-458:9 -/
+    Source: 'src/frodokem.rs', lines 459:8-463:9 -/
 @[rust_loop]
 def frodokem.frodo_encode_loop0_loop0
   (iter : core.ops.range.Range Std.Usize) (out : Slice Std.U16) (b : Std.Usize)
@@ -1517,7 +1517,7 @@ def frodokem.frodo_encode_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_encode]: loop 0:
-    Source: 'src/frodokem.rs', lines 448:4-459:5 -/
+    Source: 'src/frodokem.rs', lines 453:4-464:5 -/
 @[rust_loop]
 def frodokem.frodo_encode_loop0
   (iter : core.iter.adapters.step_by.StepBy (core.ops.range.Range Std.Usize))
@@ -1552,7 +1552,7 @@ def frodokem.frodo_encode_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_encode]:
-    Source: 'src/frodokem.rs', lines 438:0-460:1 -/
+    Source: 'src/frodokem.rs', lines 443:0-465:1 -/
 def frodokem.frodo_encode
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U16)
   (in_bits : Slice Std.U8) :
@@ -1578,7 +1578,7 @@ def frodokem.frodo_encode
   frodokem.frodo_encode_loop0 iter out in_bits b mask shift 0#usize
 
 /-- [frodokem::frodokem::frodo_decode]: loop 1:
-    Source: 'src/frodokem.rs', lines 477:8-481:9 -/
+    Source: 'src/frodokem.rs', lines 482:8-486:9 -/
 @[rust_loop]
 def frodokem.frodo_decode_loop0_loop0
   {P : Type} (ParamsInst : frodokem.Params P)
@@ -1608,7 +1608,7 @@ def frodokem.frodo_decode_loop0_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_decode]: loop 0:
-    Source: 'src/frodokem.rs', lines 475:4-485:5 -/
+    Source: 'src/frodokem.rs', lines 480:4-490:5 -/
 @[rust_loop]
 def frodokem.frodo_decode_loop0
   {P : Type} (ParamsInst : frodokem.Params P)
@@ -1646,7 +1646,7 @@ def frodokem.frodo_decode_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodo_decode]:
-    Source: 'src/frodokem.rs', lines 464:0-486:1 -/
+    Source: 'src/frodokem.rs', lines 469:0-491:1 -/
 def frodokem.frodo_decode
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U8)
   (m : Slice Std.U16) :
@@ -1676,7 +1676,7 @@ def frodokem.frodo_decode
     0#usize
 
 /-- [frodokem::frodokem::ct_equal_u16]: loop 0:
-    Source: 'src/frodokem.rs', lines 493:4-495:5 -/
+    Source: 'src/frodokem.rs', lines 498:4-500:5 -/
 @[rust_loop]
 def frodokem.ct_equal_u16_loop
   (iter : core.ops.range.Range Std.Usize) (a : Slice Std.U16)
@@ -1696,7 +1696,7 @@ def frodokem.ct_equal_u16_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::ct_equal_u16]:
-    Source: 'src/frodokem.rs', lines 490:0-500:1 -/
+    Source: 'src/frodokem.rs', lines 495:0-505:1 -/
 def frodokem.ct_equal_u16
   (a : Slice Std.U16) (b : Slice Std.U16) : Result Std.U8 := do
   let left_val := Slice.len a
@@ -1711,7 +1711,7 @@ def frodokem.ct_equal_u16
   ok (UScalar.cast .U8 i3)
 
 /-- [frodokem::frodokem::ct_select_bytes]: loop 0:
-    Source: 'src/frodokem.rs', lines 508:4-510:5 -/
+    Source: 'src/frodokem.rs', lines 513:4-515:5 -/
 @[rust_loop]
 def frodokem.ct_select_bytes_loop
   (iter : core.ops.range.Range Std.Usize) (dst : Slice Std.U8)
@@ -1733,7 +1733,7 @@ def frodokem.ct_select_bytes_loop
 partial_fixpoint
 
 /-- [frodokem::frodokem::ct_select_bytes]:
-    Source: 'src/frodokem.rs', lines 504:0-511:1 -/
+    Source: 'src/frodokem.rs', lines 509:0-516:1 -/
 def frodokem.ct_select_bytes
   (dst : Slice Std.U8) (a : Slice Std.U8) (b : Slice Std.U8) (mask : Std.U8) :
   Result (Slice Std.U8)
@@ -1750,7 +1750,7 @@ def frodokem.ct_select_bytes
     nmask
 
 /-- [frodokem::frodokem::bytes_to_u16_le]:
-    Source: 'src/frodokem.rs', lines 514:0-520:1 -/
+    Source: 'src/frodokem.rs', lines 519:0-525:1 -/
 def frodokem.bytes_to_u16_le
   (src : Slice Std.U8) : Result (alloc.vec.Vec Std.U16) := do
   let i := Slice.len src
@@ -1764,7 +1764,7 @@ def frodokem.bytes_to_u16_le
   ok (deref_mut_back s1)
 
 /-- [frodokem::frodokem::shake_pkh_msg_salt]:
-    Source: 'src/frodokem.rs', lines 523:0-533:1 -/
+    Source: 'src/frodokem.rs', lines 528:0-538:1 -/
 def frodokem.shake_pkh_msg_salt
   {P : Type} (ParamsInst : frodokem.Params P) (out : Slice Std.U8)
   (pkh : Slice Std.U8) (msg : Slice Std.U8) (salt : Slice Std.U8) :
@@ -1806,7 +1806,7 @@ def frodokem.shake_pkh_msg_salt
   ok out1
 
 /-- [frodokem::frodokem::shake_and_sample]:
-    Source: 'src/frodokem.rs', lines 536:0-549:1 -/
+    Source: 'src/frodokem.rs', lines 541:0-554:1 -/
 def frodokem.shake_and_sample
   {P : Type} (ParamsInst : frodokem.Params P) (t : Slice Std.U16)
   (seed : Slice Std.U8) («prefix» : Std.U8) :
@@ -1845,7 +1845,7 @@ def frodokem.shake_and_sample
   ok t2
 
 /-- [frodokem::frodokem::shake_shared_secret]:
-    Source: 'src/frodokem.rs', lines 553:0-562:1 -/
+    Source: 'src/frodokem.rs', lines 558:0-567:1 -/
 def frodokem.shake_shared_secret
   {P : Type} (ParamsInst : frodokem.Params P) (shared_secret : Slice Std.U8)
   (ciphertext : Slice Std.U8) (k : Slice Std.U8) :
@@ -1879,7 +1879,7 @@ def frodokem.shake_shared_secret
   ok shared_secret1
 
 /-- [frodokem::frodokem::keygen_internal]:
-    Source: 'src/frodokem.rs', lines 582:0-621:1 -/
+    Source: 'src/frodokem.rs', lines 587:0-626:1 -/
 def frodokem.keygen_internal
   {P : Type} (ParamsInst : frodokem.Params P) (public_key : Slice Std.U8)
   (secret_key : Slice Std.U8) (rnd : Slice Std.U8) :
@@ -1943,7 +1943,7 @@ def frodokem.keygen_internal
   ok (public_key1, secret_key1)
 
 /-- [frodokem::frodokem::frodokem_keygen]:
-    Source: 'src/frodokem.rs', lines 623:0-634:1
+    Source: 'src/frodokem.rs', lines 628:0-639:1
     Visibility: public -/
 def frodokem.frodokem_keygen
   {P : Type} (ParamsInst : frodokem.Params P) (public_key : Slice Std.U8)
@@ -1997,7 +1997,7 @@ def frodokem.frodokem_keygen
     ok (r1, public_key, secret_key)
 
 /-- [frodokem::frodokem::encaps_internal]:
-    Source: 'src/frodokem.rs', lines 660:0-722:1 -/
+    Source: 'src/frodokem.rs', lines 665:0-727:1 -/
 def frodokem.encaps_internal
   {P : Type} (ParamsInst : frodokem.Params P) (ciphertext : Slice Std.U8)
   (shared_secret : Slice Std.U8) (public_key : Slice Std.U8)
@@ -2093,7 +2093,7 @@ def frodokem.encaps_internal
   ok (ciphertext1, shared_secret1)
 
 /-- [frodokem::frodokem::frodokem_encaps]:
-    Source: 'src/frodokem.rs', lines 724:0-736:1
+    Source: 'src/frodokem.rs', lines 729:0-741:1
     Visibility: public -/
 def frodokem.frodokem_encaps
   {P : Type} (ParamsInst : frodokem.Params P) (ciphertext : Slice Std.U8)
@@ -2163,7 +2163,7 @@ def frodokem.frodokem_encaps
     ok (r1, ciphertext, shared_secret)
 
 /-- [frodokem::frodokem::frodokem_decaps]: loop 0:
-    Source: 'src/frodokem.rs', lines 815:4-817:5
+    Source: 'src/frodokem.rs', lines 820:4-822:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodokem_decaps_loop0
@@ -2184,7 +2184,7 @@ def frodokem.frodokem_decaps_loop0
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodokem_decaps]: loop 1:
-    Source: 'src/frodokem.rs', lines 834:4-836:5
+    Source: 'src/frodokem.rs', lines 839:4-841:5
     Visibility: public -/
 @[rust_loop]
 def frodokem.frodokem_decaps_loop1
@@ -2205,7 +2205,7 @@ def frodokem.frodokem_decaps_loop1
 partial_fixpoint
 
 /-- [frodokem::frodokem::frodokem_decaps]:
-    Source: 'src/frodokem.rs', lines 762:0-854:1
+    Source: 'src/frodokem.rs', lines 767:0-859:1
     Visibility: public -/
 def frodokem.frodokem_decaps
   {P : Type} (ParamsInst : frodokem.Params P) (shared_secret : Slice Std.U8)
