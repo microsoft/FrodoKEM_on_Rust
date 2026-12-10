@@ -2,7 +2,7 @@ AENEAS_HOME ?= ../aeneas
 CHARON_HOME ?= $(AENEAS_HOME)/charon
 CHARON_OPTIONS ?=
 AENEAS_OPTIONS ?=
-RUST_ORIGIN ?= https://github.com/patricklonga/FrodoKEM_on_Rust
+RUST_ORIGIN ?= https://github.com/microsoft/FrodoKEM_on_Rust
 FRODOKEM_CHARON_OPTIONS := \
 	--opaque 'crate::frodokem::cipher' \
 	--opaque 'crate::frodokem::cipher_encrypt_block' \

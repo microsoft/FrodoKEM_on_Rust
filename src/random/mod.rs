@@ -1,15 +1,22 @@
-//! Implementation of random_bytes
 //! Randomness source:
-//!     - In production: OS RNG via getrandom().
-//!     - In tests: thread-local override installed by the test harness.
-//! 
+//!     - in production, the OS RNG via `getrandom`;
+//!     - with the test-only `kat` feature, a thread-local override installed
+//!       by the test harness (`with_test_rng`).
+//!
 //! Two variants:
-//!     - random_random: allocate and return `len` random bytes.
-//!     - fill_random: fill an existing buffer with random bytes (no allocation).
+//!     - `random_bytes`: allocate and return `len` random bytes.
+//!     - `fill_random`: fill an existing buffer with random bytes (no allocation).
+//!
+//! # Panics
+//!
+//! Both functions panic if the OS RNG fails, and `random_bytes` aborts if the
+//! allocation fails. The Lean model (`lean/Axioms/Random.lean`) assumes
+//! neither happens; see VERIFIED.md §6.1.
 
+/// Allocate and return `len` random bytes. See the module-level panics note.
 pub fn random_bytes(len: usize) -> Vec<u8> {
     let mut v = vec![0u8; len];
-
+    #[cfg(feature = "kat")]
     if test_hook::try_call(&mut v).is_some() {
         return v;
     }
@@ -17,16 +24,19 @@ pub fn random_bytes(len: usize) -> Vec<u8> {
     v
 }
 
-// Fill an existing buffer with random bytes (no allocation).
-// Prefer this in performance-sensitive code to avoid temporary allocations.
+/// Fill an existing buffer with random bytes (no allocation).
+/// Prefer this in performance-sensitive code to avoid temporary allocations.
+/// See the module-level panics note.
 pub fn fill_random(out: &mut [u8]) {
+    #[cfg(feature = "kat")]
     if test_hook::try_call(out).is_some() {
         return;
     }
     getrandom::fill(out).expect("OS RNG failed");
 }
 
-// ---- Test override (KAT) ----
+// ---- Test override (KAT), compiled only with the test-only `kat` feature ----
+#[cfg(feature = "kat")]
 mod test_hook {
     use std::cell::RefCell;
 
@@ -56,4 +66,5 @@ mod test_hook {
     }
 }
 
+#[cfg(feature = "kat")]
 pub use test_hook::with_test_rng;

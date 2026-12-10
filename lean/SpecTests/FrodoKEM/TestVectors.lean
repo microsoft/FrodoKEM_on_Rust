@@ -3,7 +3,7 @@ import SpecTests.TestUtils
 
 /-! # FrodoKEM KAT Tests
 External KAT validation against microsoft/PQCrypto-LWEKE (commit 7a4e7219).
-Run with: `lake exe frodoKemTests` -/
+Run with: `lake exe FrodoKEMTests` -/
 
 namespace Spec.FrodoKEM.Test
 open Spec.FrodoKEM
@@ -13,7 +13,7 @@ def loadKatFile (path : System.FilePath) : IO (List (String × String)) := do
   let contents ← IO.FS.readFile path
   let mut pairs : List (String × String) := []
   for line in contents.splitOn "\n" do
-    let line := line.trimRight
+    let line := line.trimAsciiEnd.copy
     if line.isEmpty || line.startsWith "#" then continue
     match line.splitOn " = " with
     | [key, val] => pairs := pairs ++ [(key, val)]

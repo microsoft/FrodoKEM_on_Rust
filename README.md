@@ -34,13 +34,13 @@ To run functional tests:
 On Windows: 
 
 ```sh
-$env:FRODO_TEST_ITERS=2000; cargo test --release --test test_functional -- --nocapture
+$env:FRODO_TEST_ITERS=2000; cargo test --release --features kat --test test_functional -- --nocapture
 ```
 
 On Linux: 
 
 ```sh
-export FRODO_TEST_ITERS='200'; cargo test --release --test test_functional -- --nocapture
+export FRODO_TEST_ITERS='200'; cargo test --release --features kat --test test_functional -- --nocapture
 ```
 
 To run KAT tests, execute: 

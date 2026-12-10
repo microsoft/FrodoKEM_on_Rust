@@ -18,7 +18,7 @@ lean_lib «Axioms»
 lean_lib «Properties»
 
 lean_lib «SpecTests» where
-  globs := #[.andSubmodules `SpecTests]
+  globs := #[.submodules `SpecTests]
 
 lean_exe FrodoKEMTests where
   root := `SpecTests.FrodoKEM.TestVectors

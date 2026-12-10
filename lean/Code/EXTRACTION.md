@@ -15,5 +15,5 @@ notes      : TypesExternal.lean models the opaque RustCrypto Aes128 value
              Debug implementation are selected by explicit Charon options.
              Rust zeroize calls are extracted unchanged as opaque operations.
              FunsExternal.lean matches its generated template exactly.
-             Properties/FrodoKEM/Wipe.lean supplies the audited zeroization
+             Axioms/Zeroize.lean supplies the audited zeroization
              contracts; Axioms/Aes.lean supplies the audited AES contracts.
