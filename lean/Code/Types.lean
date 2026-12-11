@@ -34,7 +34,7 @@ structure zeroize.DefaultIsZeroes (Self : Type) where
   coredefaultDefaultInst : core.default.Default Self
 
 /-- [frodokem::frodokem::FrodoKemKeygenError]
-    Source: 'src/frodokem.rs', lines 34:0-45:1
+    Source: 'src/frodokem.rs', lines 39:0-50:1
     Visibility: public -/
 @[discriminant isize]
 inductive frodokem.FrodoKemKeygenError where
@@ -48,7 +48,7 @@ inductive frodokem.FrodoKemKeygenError where
 | InternalError : Str → frodokem.FrodoKemKeygenError
 
 /-- Trait declaration: [frodokem::frodokem::Params]
-    Source: 'src/frodokem.rs', lines 66:0-91:1
+    Source: 'src/frodokem.rs', lines 71:0-96:1
     Visibility: public -/
 structure frodokem.Params (Self : Type) where
   N : Result Std.Usize
@@ -68,19 +68,19 @@ structure frodokem.Params (Self : Type) where
   shake : Slice Std.U8 → Slice Std.U8 → Result (Slice Std.U8)
 
 /-- [frodokem::frodokem::Frodo640]
-    Source: 'src/frodokem.rs', lines 96:0-96:20
+    Source: 'src/frodokem.rs', lines 101:0-101:20
     Visibility: public -/
 @[reducible]
 def frodokem.Frodo640 := Unit
 
 /-- [frodokem::frodokem::Frodo976]
-    Source: 'src/frodokem.rs', lines 108:0-108:20
+    Source: 'src/frodokem.rs', lines 113:0-113:20
     Visibility: public -/
 @[reducible]
 def frodokem.Frodo976 := Unit
 
 /-- [frodokem::frodokem::Frodo1344]
-    Source: 'src/frodokem.rs', lines 120:0-120:21
+    Source: 'src/frodokem.rs', lines 125:0-125:21
     Visibility: public -/
 @[reducible]
 def frodokem.Frodo1344 := Unit

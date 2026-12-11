@@ -54,4 +54,4 @@ import Properties.FrodoKEM.Basic.Conversions
 import Properties.FrodoKEM.Basic.Bytes
 import Properties.FrodoKEM.Basic.CtHelpers
 import Properties.FrodoKEM.Basic.FoldlHelpers
-import Properties.FrodoKEM.Wipe
+import Axioms.Zeroize

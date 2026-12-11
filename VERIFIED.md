@@ -61,7 +61,7 @@ lean/
 ├── Spec/              Standard specifications and auxiliary properties
 ├── SpecTests/         Specification-level test vectors
 ├── Code/              Rust model extracted by Aeneas
-├── Axioms/            Trusted AES, SHAKE, and randomness boundaries
+├── Axioms/            Trusted AES, SHAKE, randomness, and zeroization boundaries
 └── Properties/        Rust properties and proofs
 ```
 
@@ -187,6 +187,7 @@ it. We summarize below the main trust assumptions this entails in this case:
 
 - We trust the runtime platform meets the toolchain's expectations. We verify
   safety, panic-freedom, and functional correctness but not leakage resistance.
+  Panic-freedom assumes allocation and the OS random source succeed (§6.1).
 
 - We trust the soundness of the Lean kernel that validates all proofs in our
   formal developments, as well as native tactics such as `bv_decide` and
@@ -210,9 +211,12 @@ systematically checked by Lean.
 
 For verification, we axiomatize eight opaque operations: AES-128 key
 construction and block encryption, SHAKE128 and SHAKE256, operating-system
-randomness, and zeroization of `Vec<u8>`, `Vec<u16>`, and `[u16; N]`. The
-randomness contract assumes allocation and `getrandom::fill` succeed; the
-zeroization contracts require every element to be set to zero.
+randomness, and zeroization of `Vec<u8>`, `Vec<u16>`, and `[u16; N]`. Their
+contracts are in `lean/Axioms/` (`Aes.lean`, `Shake.lean`, `Random.lean`,
+`Zeroize.lean`). The randomness contract assumes allocation and
+`getrandom::fill` succeed: on failure the Rust code aborts (allocation) or
+panics (`expect` on the RNG result), which these proofs exclude by assumption.
+The zeroization contracts require every element to be set to zero.
 
 ---
 

@@ -29,18 +29,26 @@ On Linux:
 export RUSTFLAGS='-C target-cpu=native -C target-feature=+aes'
 ```
 
+On 64-bit ARM, the repository's `.cargo/config.toml` enables the ARMv8 AES
+instructions in the `aes` crate (`--cfg aes_armv8`). Setting `RUSTFLAGS`
+overrides that file, so include the flag explicitly:
+
+```sh
+export RUSTFLAGS='-C target-cpu=native --cfg aes_armv8'
+```
+
 To run functional tests:
 
 On Windows: 
 
 ```sh
-$env:FRODO_TEST_ITERS=2000; cargo test --release --test test_functional -- --nocapture
+$env:FRODO_TEST_ITERS=2000; cargo test --release --features kat --test test_functional -- --nocapture
 ```
 
 On Linux: 
 
 ```sh
-export FRODO_TEST_ITERS='200'; cargo test --release --test test_functional -- --nocapture
+export FRODO_TEST_ITERS='200'; cargo test --release --features kat --test test_functional -- --nocapture
 ```
 
 To run KAT tests, execute: 
